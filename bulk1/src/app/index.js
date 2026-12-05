@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import {
-  ImageBackground,
+  Image,
   View,
   Text,
   Pressable,
@@ -9,24 +8,20 @@ import {
   StatusBar,
 } from 'react-native';
 
-const BRAND_GREEN = '#079A55';
-const BRAND_ORANGE = '#F58220';
+import { BulkShareColors } from '@/constants/theme';
 
 export default function SplashScreen() {
   return (
-    <ImageBackground
-      source={require('../../assets/images/market.png')}
-      style={styles.background}
-      resizeMode="cover"
-    >
+    <View style={styles.background}>
       <StatusBar barStyle="dark-content" />
       <View style={styles.overlay}>
         <View style={styles.brandGroup}>
-          <Ionicons name="basket-outline" size={66} color={BRAND_GREEN} />
-          <Text style={styles.logo}>
-            <Text style={styles.brandGreen}>Bulk</Text>
-            <Text style={styles.share}>Share</Text>
-          </Text>
+          <Image
+            accessibilityLabel="BulkShare logo"
+            source={require('../../assets/images/bulkshare-logo-transparent.png')}
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
           <Text style={styles.subtitle}>
             Foodstuff Group-Buying &{'\n'}Sharing Platform
           </Text>
@@ -41,17 +36,17 @@ export default function SplashScreen() {
           <Text style={styles.buttonText}>Get Started</Text>
         </Pressable>
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   background: {
     flex: 1,
+    backgroundColor: BulkShareColors.cream,
   },
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.45)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -63,20 +58,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingBottom: 100,
   },
-  logo: {
-    marginTop: 14,
-    fontSize: 38,
-    lineHeight: 46,
-    fontWeight: '700',
-  },
-  brandGreen: {
-    color: BRAND_GREEN,
-  },
-  share: {
-    color: BRAND_ORANGE,
+  logoImage: {
+    width: 280,
+    height: 280,
   },
   subtitle: {
-    color: '#FFFFFF',
+    color: BulkShareColors.forest,
     fontSize: 18,
     textAlign: 'center',
     lineHeight: 27,
@@ -89,7 +76,7 @@ const styles = StyleSheet.create({
     bottom: '12%',
     height: 68,
     borderRadius: 34,
-    backgroundColor: BRAND_ORANGE,
+    backgroundColor: BulkShareColors.orange,
     alignItems: 'center',
     justifyContent: 'center',
   },

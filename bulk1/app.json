@@ -1,36 +1,35 @@
 {
   "expo": {
-    "name": "bulk1",
+    "name": "BulkShare",
     "slug": "bulk1",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/bulkshare-app-icon.png",
     "scheme": "bulk1",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/bulkshare-app-icon.png"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#F7EFE5",
+        "foregroundImage": "./assets/images/bulkshare-android-foreground.png",
+        "monochromeImage": "./assets/images/bulkshare-android-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/bulkshare-app-icon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#F7EFE5",
+          "image": "./assets/images/bulkshare-logo-transparent.png",
+          "imageWidth": 260
         }
       ]
     ],
