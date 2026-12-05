@@ -364,7 +364,7 @@ export default function ProfileScreen() {
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Log out of demo"
+          accessibilityLabel="Log Out of Demo"
           onPress={() => setLogoutPromptVisible(true)}
           style={styles.logoutButton}
         >
@@ -377,7 +377,7 @@ export default function ProfileScreen() {
           <Text style={styles.logoutDemoLabel}>Demo action</Text>
         </Pressable>
         <Text style={styles.footerDisclaimer}>
-          This app currently has no authenticated user session. Logout returns
+          This app currently has no authenticated user session. Logging out returns
           to the Welcome screen for demonstration.
         </Text>
       </ScrollView>
@@ -397,7 +397,7 @@ export default function ProfileScreen() {
                 color={BulkShareColors.orangeDark}
               />
             </View>
-            <Text style={styles.confirmTitle}>Log out of the demo?</Text>
+            <Text style={styles.confirmTitle}>Log Out of the Demo?</Text>
             <Text style={styles.confirmMessage}>
               No authenticated session exists. Continuing will return you to
               the Welcome screen.

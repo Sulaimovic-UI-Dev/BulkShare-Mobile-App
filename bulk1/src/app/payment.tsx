@@ -285,15 +285,15 @@ export default function PaymentScreen() {
                 color={BulkShareColors.orangeDark}
               />
               <Text style={styles.demoWarningText}>
-                DEMO ONLY — these are placeholders, not valid bank details. Do
-                not transfer money.
+                DEMO ONLY — these are demonstration details, not valid bank
+                details. Do not transfer money.
               </Text>
             </View>
 
             <View style={styles.accountRow}>
               <Text style={styles.accountLabel}>Account name</Text>
               <Text style={styles.accountValue}>
-                BulkShare Demo Account (placeholder)
+                BulkShare Demo Account
               </Text>
             </View>
             <View style={styles.accountRow}>

@@ -245,7 +245,7 @@ export default function HomeScreen() {
     onPress={() => router.push('/live-prices')}
   >
     <Ionicons name="stats-chart" size={28} color="#2E7D32" />
-    <Text style={styles.featureText}>Live Market{'\n'}Prices</Text>
+    <Text style={styles.featureText}>Live{'\n'}Prices</Text>
   </Pressable>
 
   <Pressable 

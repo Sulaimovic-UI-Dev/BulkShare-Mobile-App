@@ -144,26 +144,26 @@ export default function DeliveryScreen() {
               <View style={styles.sectionHeadingText}>
                 <Text style={styles.sectionTitle}>Delivery information</Text>
                 <Text style={styles.sectionSubtitle}>
-                  Placeholder details · no delivery is scheduled
+                  Demo details · no delivery is scheduled
                 </Text>
               </View>
             </View>
 
             <InfoRow
               label="Recipient (demo)"
-              value="Not provided · placeholder"
+              value="Not provided"
             />
             <InfoRow
               label="Delivery address"
-              value="No address provided · placeholder"
+              value="Not provided"
             />
             <InfoRow
               label="Contact number"
-              value="Not provided · placeholder"
+              value="Not provided"
             />
             <InfoRow
               label="Demo estimate"
-              value="Not scheduled · placeholder"
+              value="Not scheduled"
             />
 
             <View style={styles.instructionsBox}>

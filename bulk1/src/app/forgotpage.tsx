@@ -142,7 +142,7 @@ export default function ForgotPasswordScreen() {
               size={18}
               color={BulkShareColors.white}
             />
-            <Text style={styles.backText}>Back to Login</Text>
+            <Text style={styles.backText}>Back to Log In</Text>
           </Pressable>
         </ScrollView>
       </View>

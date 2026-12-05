@@ -167,7 +167,7 @@ export default function PickupScreen() {
               label="Pickup location (demo)"
               value={DEMO_PICKUP_LOCATION}
             />
-            <InfoRow label="Pickup date" value="Not scheduled (placeholder)" />
+            <InfoRow label="Pickup date" value="Not scheduled" />
             <InfoRow
               label="Pickup window (demo)"
               value={DEMO_PICKUP_WINDOW}
@@ -184,8 +184,8 @@ export default function PickupScreen() {
                 color={BulkShareColors.forest}
               />
               <Text style={styles.instructionText}>
-                The mockup location and time are placeholders only. No real
-                collection appointment or contact is set.
+                The displayed location and time are demonstration details only.
+                No real collection appointment or contact is set.
               </Text>
             </View>
           </AppCard>

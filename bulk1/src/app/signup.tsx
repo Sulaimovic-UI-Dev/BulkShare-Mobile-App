@@ -217,14 +217,14 @@ export default function SignUpScreen() {
             onPress={handleSignUp}
             disabled={isSubmitting}
           >
-            <Text style={styles.buttonText}>{isSubmitting ? 'Checking...' : 'Sign up'}</Text>
+            <Text style={styles.buttonText}>{isSubmitting ? 'Checking...' : 'Sign Up'}</Text>
           </Pressable>
 
           {/* Already have account */}
           <View style={styles.loginRow}>
-            <Text style={styles.alreadyText}>Already have an Account? </Text>
+            <Text style={styles.alreadyText}>Already have an account? </Text>
             <Pressable onPress={() => router.push('/loginpage')}>
-              <Text style={styles.signIn}>Sign In</Text>
+              <Text style={styles.signIn}>Log In</Text>
             </Pressable>
           </View>
         </ScrollView>

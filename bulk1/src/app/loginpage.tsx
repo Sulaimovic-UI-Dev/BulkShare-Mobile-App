@@ -60,8 +60,8 @@ export default function Loginpage() {
 
       <View style={styles.greenSection}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.welcome}>Welcome Back!</Text>
-          <Text style={styles.subtitle}>Let's get you started</Text>
+          <Text style={styles.welcome}>Welcome Back</Text>
+          <Text style={styles.subtitle}>Log in to your account.</Text>
 
           <View style={styles.inputRow}>
             <View style={styles.flagBox}>
@@ -125,11 +125,11 @@ export default function Loginpage() {
 
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Log in to the demo"
+            accessibilityLabel="Log In to the Demo"
             style={styles.loginButton}
             onPress={handleLogin}
           >
-            <Text style={styles.loginText}>log in</Text>
+            <Text style={styles.loginText}>Log In</Text>
           </Pressable>
           <Text style={styles.demoNotice}>
             Demo sign-in only. Credentials are not authenticated.
@@ -147,7 +147,7 @@ export default function Loginpage() {
             style={styles.socialButton}
             onPress={() => router.push('/google')}
           >
-            <Text style={styles.socialText}>continue with Google</Text>
+            <Text style={styles.socialText}>Continue with Google</Text>
           </Pressable>
 
           <Pressable
@@ -156,7 +156,7 @@ export default function Loginpage() {
             style={styles.socialButton}
             onPress={() => router.push('/apple')}
           >
-            <Text style={styles.socialText}>continue with Apple</Text>
+            <Text style={styles.socialText}>Continue with Apple</Text>
           </Pressable>
 
           <View style={styles.signupRow}>
@@ -166,7 +166,7 @@ export default function Loginpage() {
               style={styles.socialButton}
               onPress={() => router.push('/signup')}
             >
-              <Text style={styles.signup}>Sign up</Text>
+              <Text style={styles.signup}>Sign Up</Text>
             </Pressable>
           </View>
         </ScrollView>

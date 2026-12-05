@@ -28,7 +28,7 @@ export default function Welcomepage() {
       </View>
 
       <AppButton
-        accessibilityLabel="Continue to log in"
+        accessibilityLabel="Continue to Log In"
         label="Continue"
         onPress={() => router.push('/loginpage')}
         style={styles.continueButton}

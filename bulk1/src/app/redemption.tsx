@@ -18,7 +18,6 @@ import {
 import { AppButton } from '@/components/ui/app-button';
 import { AppCard } from '@/components/ui/app-card';
 import { ScreenHeader } from '@/components/ui/screen-header';
-import { StatusBadge } from '@/components/ui/status-badge';
 import {
   BulkShareColors,
   MaxContentWidth,
