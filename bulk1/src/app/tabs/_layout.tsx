@@ -1,16 +1,22 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
+import { BulkShareColors, Typography } from '@/constants/theme';
+
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#e67e22',
-        tabBarInactiveTintColor: '#666',
+        tabBarActiveTintColor: BulkShareColors.forest,
+        tabBarInactiveTintColor: BulkShareColors.muted,
+        tabBarStyle: {
+          backgroundColor: BulkShareColors.cream,
+          borderTopColor: BulkShareColors.border,
+        },
         tabBarLabelStyle: {
-          fontSize: 14,
-          fontWeight: '600',
+          fontSize: Typography.caption,
+          fontWeight: Typography.weightMedium,
         },
       }}
     >

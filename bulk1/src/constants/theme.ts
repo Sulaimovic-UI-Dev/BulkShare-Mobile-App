@@ -7,24 +7,54 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+export const BulkShareColors = {
+  cream: '#F7EFE5',
+  forest: '#07583C',
+  forestDark: '#00462F',
+  forestLight: '#1C6A46',
+  orange: '#F58220',
+  orangeDark: '#A84F08',
+  warning: '#FDEBD3',
+  sage: '#E4F0C3',
+  surface: '#FFFCF6',
+  surfaceMuted: '#EEF0E8',
+  text: '#1F251F',
+  muted: '#5F6C61',
+  border: '#D7E1D2',
+  white: '#FFFFFF',
+} as const;
+
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: BulkShareColors.text,
+    background: BulkShareColors.cream,
+    backgroundElement: BulkShareColors.surface,
+    backgroundSelected: BulkShareColors.sage,
+    textSecondary: BulkShareColors.muted,
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: BulkShareColors.cream,
+    background: BulkShareColors.forestDark,
+    backgroundElement: BulkShareColors.forest,
+    backgroundSelected: BulkShareColors.forestLight,
+    textSecondary: '#CBD8CC',
   },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+
+export const Typography = {
+  display: 36,
+  title: 28,
+  heading: 22,
+  body: 16,
+  label: 14,
+  caption: 12,
+  weightRegular: '400',
+  weightMedium: '500',
+  weightSemibold: '600',
+  weightBold: '700',
+} as const;
 
 export const Fonts = Platform.select({
   ios: {
@@ -59,6 +89,16 @@ export const Spacing = {
   four: 24,
   five: 32,
   six: 64,
+  screen: 20,
+  card: 16,
+} as const;
+
+export const Radii = {
+  small: 8,
+  medium: 12,
+  large: 18,
+  extraLarge: 24,
+  pill: 999,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;

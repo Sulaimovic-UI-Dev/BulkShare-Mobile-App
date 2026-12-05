@@ -1,54 +1,45 @@
-import {router} from "expo-router";
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import {
   ImageBackground,
   View,
   Text,
-  Image,
   Pressable,
   StyleSheet,
   StatusBar,
 } from 'react-native';
 
-export default function SplashScreen({ navigation }) {
+const BRAND_GREEN = '#079A55';
+const BRAND_ORANGE = '#F58220';
+
+export default function SplashScreen() {
   return (
     <ImageBackground
-      source={require('../../assets/images/market.png')} 
+      source={require('../../assets/images/market.png')}
       style={styles.background}
       resizeMode="cover"
     >
-      <StatusBar barStyle="light-content" />
-
-      
+      <StatusBar barStyle="dark-content" />
       <View style={styles.overlay}>
-        
-        {/* Basket Icon */}
-        <Image
-          source={require('../../assets/images/basket3.png')} 
-          style={styles.basket}
-          resizeMode="contain"
-        />
-
-        {/* BulkShare Logo */}
-        <View style={styles.logoContainer}>
-          <Text style={styles.bulk}>Bulk</Text>
-          <Text style={styles.share}>Share</Text>
+        <View style={styles.brandGroup}>
+          <Ionicons name="basket-outline" size={66} color={BRAND_GREEN} />
+          <Text style={styles.logo}>
+            <Text style={styles.brandGreen}>Bulk</Text>
+            <Text style={styles.share}>Share</Text>
+          </Text>
+          <Text style={styles.subtitle}>
+            Foodstuff Group-Buying &{'\n'}Sharing Platform
+          </Text>
         </View>
 
-        {/* Subtitle */}
-        <Text style={styles.subtitle}>
-          Foodstuff Group-Buying &{'\n'}Sharing Platform
-        </Text>
-
-        {/* Get Started Button */}
         <Pressable
-        style={styles.button}
-        onPress={() => router.push('/welcomepage')}
-      >
-        <Text style={styles.buttonText}>
-          Get Started
-        </Text>
-      </Pressable>
-
+          accessibilityRole="button"
+          accessibilityLabel="Get started"
+          onPress={() => router.push('/welcomepage')}
+          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        >
+          <Text style={styles.buttonText}>Get Started</Text>
+        </Pressable>
       </View>
     </ImageBackground>
   );
@@ -57,55 +48,58 @@ export default function SplashScreen({ navigation }) {
 const styles = StyleSheet.create({
   background: {
     flex: 1,
-    width:'100%',
-    height:'100%',
   },
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.45)',
     alignItems: 'center',
-    paddingHorizontal: 30,
-    paddingTop:80,
-    width:'100%',
-
+    justifyContent: 'center',
   },
-  basket: {
-    width: 200,
-    height: 200,
-    marginBottom: 5,
+  brandGroup: {
+    flex: 1,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    paddingBottom: 100,
   },
-  logoContainer: {
-    flexDirection: 'row',
-    marginBottom: 10,
+  logo: {
+    marginTop: 14,
+    fontSize: 38,
+    lineHeight: 46,
+    fontWeight: '700',
   },
-  bulk: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#2E7D32', // green
+  brandGreen: {
+    color: BRAND_GREEN,
   },
   share: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#F57C00', // orange
+    color: BRAND_ORANGE,
   },
   subtitle: {
-    color: 'white',
-    fontSize: 16,
+    color: '#FFFFFF',
+    fontSize: 18,
     textAlign: 'center',
-    lineHeight: 22,
-    marginBottom: 50,
+    lineHeight: 27,
+    marginTop: 8,
   },
   button: {
-    backgroundColor: '#F5A623',
-    paddingVertical: 16,
-    paddingHorizontal: 80,
-    borderRadius: 30,
     position: 'absolute',
-    bottom: 60,
+    left: 24,
+    right: 24,
+    bottom: '12%',
+    height: 68,
+    borderRadius: 34,
+    backgroundColor: BRAND_ORANGE,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buttonPressed: {
+    opacity: 0.85,
   },
   buttonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: '600',
+    color: '#FFFFFF',
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: '700',
   },
 });

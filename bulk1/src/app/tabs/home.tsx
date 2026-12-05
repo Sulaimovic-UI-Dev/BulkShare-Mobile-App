@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import {
   View,
   Text,
@@ -9,6 +10,8 @@ import {
   ScrollView,
   Pressable,
 } from 'react-native';
+
+import { MaxContentWidth } from '@/constants/theme';
 
 const categories = [
   { name: 'Rice', image: require('../../../assets/images/ricey.png') },
@@ -21,9 +24,12 @@ const categories = [
 const groupBuys = [
   {
     id: 1,
+    productKey: 'rice',
+    category: 'Rice',
     name: 'Rice (50kg Bag)',
     members: '12 of 20 Members',
-    progress: 0.44,
+    portionsClaimed: 12,
+    totalPortions: 20,
     contribution: '₦5,250',
     save: '~15%',
     image: require('../../../assets/images/rice.png'),
@@ -31,9 +37,12 @@ const groupBuys = [
 
   {
     id: 2,
+    productKey: 'beans',
+    category: 'Beans',
     name: 'Beans (100kg Bag)',
     members: '18 of 25 Members',
-    progress: 0.62,
+    portionsClaimed: 18,
+    totalPortions: 25,
     contribution: '₦4,800',
     save: '~12%',
     image: require('../../../assets/images/beans.png'),
@@ -41,9 +50,12 @@ const groupBuys = [
 
   {
     id: 3,
+    productKey: 'cooking-oil',
+    category: 'Oil',
     name: 'Cooking Oil (25L)',
     members: '10 of 15 Members',
-    progress: 0.22,
+    portionsClaimed: 10,
+    totalPortions: 15,
     contribution: '₦3,250',
     save: '~15%',
     image:require('../../../assets/images/cooking oil.png'),
@@ -52,8 +64,23 @@ const groupBuys = [
 ];
 
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const normalizedQuery = searchQuery.trim().toLocaleLowerCase();
+  const visibleGroupBuys = groupBuys.filter((item) => {
+    const matchesSearch = item.name.toLocaleLowerCase().includes(normalizedQuery);
+    const matchesCategory =
+      selectedCategory === null || item.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
   return (
-    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.logoRow}>
@@ -70,9 +97,9 @@ export default function HomeScreen() {
             <Text style={styles.tagline}>Foodstuff Group-Buying & Sharing Platform</Text>
           </View>
         </View>
-        <Pressable style={styles.location}>
+        <View style={styles.location}>
           <Text style={styles.locationText}>📍 Lagos</Text>
-        </Pressable>
+        </View>
       </View>
 
       {/* Banner */}
@@ -90,16 +117,37 @@ export default function HomeScreen() {
       {/* Search Bar */}
       <View style={styles.searchBar}>
         <TextInput
+          accessibilityLabel="Search foodstuff group buys"
+          onChangeText={setSearchQuery}
           placeholder="Search for foodstuff or group buy..."
           placeholderTextColor="#888"
           style={styles.searchInput}
+          value={searchQuery}
         />
       </View>
 
       {/* Categories */}
-<View style={styles.categories}>
+<ScrollView
+  horizontal
+  contentContainerStyle={styles.categories}
+  showsHorizontalScrollIndicator={false}
+>
   {categories.map((cat) => (
-    <Pressable key={cat.name} style={styles.categoryItem}>
+    <Pressable
+      key={cat.name}
+      accessibilityRole="button"
+      accessibilityLabel={`Filter by ${cat.name}`}
+      accessibilityState={{ selected: selectedCategory === cat.name }}
+      onPress={() =>
+        setSelectedCategory((current) =>
+          current === cat.name ? null : cat.name,
+        )
+      }
+      style={[
+        styles.categoryItem,
+        selectedCategory === cat.name && styles.categoryItemSelected,
+      ]}
+    >
       <Image 
         source={cat.image} 
         style={{ width: 56, height: 56 }} 
@@ -108,19 +156,28 @@ export default function HomeScreen() {
       <Text style={styles.categoryName}>{cat.name}</Text>
     </Pressable>
   ))}
-</View>
+</ScrollView>
 
       
 
       {/* Active Group Buys */}
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>Active Group Buys</Text>
-        <Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="See all groups"
+          onPress={() => router.push('/tabs/groups')}
+        >
           <Text style={styles.seeAll}>See all →</Text>
         </Pressable>
       </View>
 
-      {groupBuys.map((item) => (
+      {visibleGroupBuys.length > 0 ? visibleGroupBuys.map((item) => {
+        const progressPercent = Math.round(
+          (item.portionsClaimed / item.totalPortions) * 100,
+        );
+
+        return (
         <View key={item.id} style={styles.card}>
           <Image source={item.image} style={styles.cardImage} />
           <View style={styles.cardContent}>
@@ -131,20 +188,49 @@ export default function HomeScreen() {
               </View>
             </View>
             <Text style={styles.members}>{item.members}</Text>
-            <View style={styles.progressBar}>
-              
+            <View
+              accessibilityLabel={`${progressPercent}% of portions claimed`}
+              style={styles.progressBar}
+            >
+              <View
+                style={[styles.progressFill, { width: `${progressPercent}%` }]}
+              />
             </View>
             <Text style={styles.contribution}>Contribution: {item.contribution}</Text>
           </View>
-          <Pressable style={styles.joinButton}>
-            <Text style={styles.joinText}>Join →</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Join ${item.name}`}
+            onPress={() =>
+              router.push({
+                pathname: '/product details',
+                params: {
+                  productName: item.name,
+                  description: `Sample bulk-buy group for ${item.name}. Choose portions and review the contribution total.`,
+                  pricePerPortion: item.contribution.replace(/[^\d]/g, ''),
+                  portionsClaimed: String(item.portionsClaimed),
+                  totalPortions: String(item.totalPortions),
+                  imageKey: item.productKey,
+                },
+              })
+            }
+            style={styles.joinButton}
+          >
+            <Text style={styles.joinText}>Join</Text>
           </Pressable>
         </View>
-      ))}
+        );
+      }) : (
+        <Text style={styles.emptyMessage}>
+          No matching group buys. Try another search or category.
+        </Text>
+      )}
 
     {/* Features */}
 <View style={styles.features}>
   <Pressable 
+    accessibilityRole="button"
+    accessibilityLabel="Browse verified sellers"
     style={styles.featureCard} 
     onPress={() => router.push('/verified-sellers')}
   >
@@ -153,6 +239,8 @@ export default function HomeScreen() {
   </Pressable>
 
   <Pressable 
+    accessibilityRole="button"
+    accessibilityLabel="Compare live prices"
     style={styles.featureCard} 
     onPress={() => router.push('/live-prices')}
   >
@@ -161,6 +249,8 @@ export default function HomeScreen() {
   </Pressable>
 
   <Pressable 
+    accessibilityRole="button"
+    accessibilityLabel="View payment tracking"
     style={styles.featureCard} 
     onPress={() => router.push('/payment-tracking')}
   >
@@ -176,6 +266,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F7F5F0',
+  },
+  content: {
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
     paddingHorizontal: 16,
   },
 
@@ -257,8 +352,8 @@ const styles = StyleSheet.create({
   },
   categories: {
   flexDirection: 'row',
-  justifyContent: 'space-between',
-  paddingHorizontal: 12,
+  gap: 8,
+  paddingHorizontal: 2,
   marginBottom: 20,
 },
 categoryItem: {
@@ -268,6 +363,10 @@ categoryItem: {
   paddingVertical: 12,
   paddingHorizontal: 8,
   width: 68,
+},
+categoryItemSelected: {
+  borderWidth: 1,
+  borderColor: '#2E7D32',
 },
   
   categoryIcon: {
@@ -285,6 +384,12 @@ categoryItem: {
   color: '#333',
   fontWeight: '500',
 },
+  emptyMessage: {
+    color: '#666',
+    fontSize: 14,
+    textAlign: 'center',
+    marginVertical: 20,
+  },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
