@@ -172,6 +172,17 @@ export default function HomeScreen() {
         </Pressable>
       </View>
 
+      <View style={styles.sampleNotice}>
+        <Ionicons
+          name="information-circle-outline"
+          size={17}
+          color="#2E7D32"
+        />
+        <Text style={styles.sampleNoticeText}>
+          Demo listings · group details and figures are sample data.
+        </Text>
+      </View>
+
       {visibleGroupBuys.length > 0 ? visibleGroupBuys.map((item) => {
         const progressPercent = Math.round(
           (item.portionsClaimed / item.totalPortions) * 100,
@@ -400,6 +411,22 @@ categoryItemSelected: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#1B5E20',
+  },
+  sampleNotice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E8F5E9',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    marginBottom: 12,
+  },
+  sampleNoticeText: {
+    flex: 1,
+    marginLeft: 8,
+    color: '#1B5E20',
+    fontSize: 12,
+    lineHeight: 16,
   },
   seeAll: {
     color: '#1B5E20',

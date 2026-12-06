@@ -11,6 +11,7 @@
       "icon": "./assets/images/bulkshare-app-icon.png"
     },
     "android": {
+      "package": "com.bulkshare.app",
       "adaptiveIcon": {
         "backgroundColor": "#F7EFE5",
         "foregroundImage": "./assets/images/bulkshare-android-foreground.png",

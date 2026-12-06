@@ -45,7 +45,7 @@ const sampleOrders: OrderSummary[] = [
     portions: 2,
     portionDescription: '20kg',
     totalAmount: 33000,
-    orderDate: '12/10/2026',
+    orderDate: '10 Dec 2026',
     status: 'Claimed',
     imageKey: 'mama-gold',
     image: require('../../../assets/images/mama-gold.png'),
